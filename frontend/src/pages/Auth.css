@@ -1,0 +1,124 @@
+
+.auth-page {
+  min-height: 75vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  background: #F7F5EC;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 450px;
+  padding: 45px;
+  background: #FFFFFF;
+  border-radius: 8px;
+  box-shadow: 0 8px 35px rgba(41, 45, 34, 0.06);
+}
+
+.auth-brand {
+  display: block;
+  color: #87916B;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.auth-card h1 {
+  color: #292D22;
+  font-family: "Playfair Display", serif;
+  font-size: 34px;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.auth-card > p {
+  color: #777;
+  font-size: 13px;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.auth-card form label {
+  display: block;
+  color: #4F5A35;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 18px 0 8px;
+}
+
+.auth-card form input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #E8E5D8;
+  border-radius: 4px;
+  outline: none;
+  font-family: "DM Sans", sans-serif;
+  font-size: 13px;
+}
+
+.auth-card form input:focus {
+  border-color: #68734A;
+}
+
+.auth-card form button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 28px;
+  border: none;
+  border-radius: 3px;
+  background: #68734A;
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.auth-card form button:hover {
+  background: #4F5A35;
+}
+
+.auth-card form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.auth-switch {
+  color: #777;
+  font-size: 13px;
+  text-align: center;
+  margin-top: 25px;
+}
+
+.auth-switch a {
+  color: #68734A;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.auth-switch a:hover {
+  color: #4F5A35;
+}
+
+.auth-error {
+  padding: 12px;
+  margin-bottom: 15px;
+  border-radius: 4px;
+  background: #FCE8E6;
+  color: #B3261E;
+  font-size: 13px;
+}
+
+@media (max-width: 480px) {
+  .auth-card {
+    padding: 30px 22px;
+  }
+
+  .auth-card h1 {
+    font-size: 29px;
+  }
+}

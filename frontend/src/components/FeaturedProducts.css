@@ -1,0 +1,492 @@
+
+/* =================================
+   OLIVÉ - CATEGORY SECTION
+================================= */
+
+.featured-section {
+  padding: 85px 5%;
+  background: #F7F5EC;
+}
+
+/* Centered Section Heading */
+
+.featured-heading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 42px;
+}
+
+.featured-heading > div {
+  width: 100%;
+}
+
+.section-label {
+  display: block;
+  color: #87916B;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+}
+
+.featured-heading h2 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  color: #292D22;
+  font-family: "Playfair Display", serif;
+  font-size: 36px;
+  margin: 12px 0;
+}
+
+.featured-heading h2::before,
+.featured-heading h2::after {
+  content: "";
+  width: 65px;
+  height: 1px;
+  background: #87916B;
+  flex-shrink: 0;
+}
+
+.featured-heading p {
+  color: #777;
+  font-size: 14px;
+  line-height: 1.7;
+  margin-top: 12px;
+}
+
+.view-all {
+  display: none;
+}
+
+/* Category Grid */
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.category-card {
+  display: block;
+  min-width: 0;
+  background: #FFFFFF;
+  border-radius: 12px;
+  overflow: hidden;
+  text-decoration: none;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.category-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px rgba(41, 45, 34, 0.12);
+}
+
+.category-image {
+  width: 100%;
+  height: 190px;
+  overflow: hidden;
+  background: #E8E5D8;
+}
+
+.category-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.category-card:hover .category-image img {
+  transform: scale(1.06);
+}
+
+/* Category Information */
+
+.category-info {
+  padding: 16px 12px 18px;
+}
+
+.category-info h3 {
+  color: #292D22;
+  font-family: "Playfair Display", serif;
+  font-size: 16px;
+  line-height: 1.4;
+  margin-bottom: 8px;
+}
+
+.category-info p {
+  color: #777;
+  font-size: 12px;
+  line-height: 1.6;
+  margin-bottom: 13px;
+}
+
+.category-info span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #68734A;
+  font-size: 11px;
+  font-weight: 700;
+  transition: gap 0.3s;
+}
+
+.category-card:hover .category-info span {
+  gap: 10px;
+}
+
+/* =================================
+   OLIVÉ - FEATURED PRODUCTS
+================================= */
+
+.home-featured-products {
+  padding: 75px 5%;
+  background: #FFFFFF;
+}
+
+/* Section Heading */
+
+.home-featured-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: left;
+  margin-bottom: 35px;
+}
+
+.featured-title-content {
+  text-align: left;
+}
+
+.home-featured-heading .section-label {
+  display: block;
+  color: #87916B;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+}
+
+.home-featured-heading h2 {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 18px;
+  color: #292D22;
+  font-family: "Playfair Display", serif;
+  font-size: 36px;
+  margin: 12px 0;
+}
+
+.home-featured-heading h2::before,
+.home-featured-heading h2::after {
+  display: none;
+}
+
+/* View All Products Link */
+
+.featured-view-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: #68734A;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  transition: color 0.3s ease;
+  white-space: nowrap;
+}
+
+.featured-view-all:hover {
+  color: #4F5A35;
+}
+
+.featured-view-all svg {
+  transition: transform 0.3s ease;
+}
+
+.featured-view-all:hover svg {
+  transform: translateX(5px);
+}
+
+/* Product Grid - 6 Products in One Row */
+
+.home-featured-grid {
+   display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+  width: 100%;
+}
+
+/* Product Card */
+
+.home-featured-card {
+  min-width: 0;
+  background: #F7F5EC;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.home-featured-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 18px rgba(41, 45, 34, 0.10);
+}
+
+/* Product Image - Compact Size */
+
+.home-featured-image {
+  display: block;
+  width: 100%;
+  height: 235px;
+  overflow: hidden;
+  background: #E8E5D8;
+}
+
+.home-featured-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.home-featured-card:hover .home-featured-image img {
+  transform: scale(1.04);
+}
+
+/* Product Information */
+
+.home-featured-info {
+  padding: 11px;
+}
+
+.home-featured-info > span {
+  display: block;
+  color: #87916B;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+
+.home-featured-info h3 {
+  color: #292D22;
+  font-family: "Playfair Display", serif;
+  font-size: 13px;
+  line-height: 1.4;
+  margin-bottom: 7px;
+}
+
+.home-featured-info strong {
+  display: block;
+  color: #68734A;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+/* View Details Button */
+
+.featured-view-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 8px 10px;
+  background: #68734A;
+  color: #FFFFFF;
+  text-decoration: none;
+  font-size: 10px;
+  font-weight: 600;
+  border-radius: 4px;
+  transition: background 0.3s;
+}
+
+.featured-view-button:hover {
+  background: #4F5A35;
+}
+
+/* Product Star Rating */
+
+.featured-rating {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 7px 0 10px;
+}
+
+.featured-stars {
+  display: flex;
+  gap: 2px;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.star-filled {
+  color: #D6A642;
+}
+
+.star-empty {
+  color: #D8D8D0;
+}
+
+.featured-rating small {
+  color: #858579;
+  font-size: 10px;
+}
+
+/* Loading Message */
+
+.featured-loading {
+  text-align: center;
+  color: #777;
+  padding: 35px 0;
+  font-size: 14px;
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+/* Laptop and Tablet */
+
+@media (max-width: 1100px) {
+
+  .category-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .category-image {
+    height: 230px;
+  }
+
+  .category-info {
+    padding: 20px;
+  }
+
+  .category-info h3 {
+    font-size: 19px;
+  }
+
+  .home-featured-products {
+    padding: 65px 5%;
+  }
+
+  .home-featured-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .home-featured-image {
+    height: 180px;
+  }
+}
+
+/* Small Tablet and Mobile */
+
+@media (max-width: 650px) {
+
+  .featured-section {
+    padding: 60px 5%;
+  }
+
+  .featured-heading h2 {
+    font-size: 29px;
+    gap: 12px;
+  }
+
+  .featured-heading h2::before,
+  .featured-heading h2::after {
+    width: 40px;
+  }
+
+  .category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .category-image {
+    height: 200px;
+  }
+
+  .category-info {
+    padding: 16px;
+  }
+
+  .category-info h3 {
+    font-size: 17px;
+  }
+
+  .home-featured-products {
+    padding: 55px 5%;
+  }
+
+  .home-featured-heading {
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .home-featured-heading h2 {
+    font-size: 27px;
+  }
+
+  .featured-view-all {
+    font-size: 11px;
+  }
+
+  .home-featured-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .home-featured-image {
+    height: 150px;
+  }
+}
+
+/* Small Mobile */
+
+@media (max-width: 400px) {
+
+  .featured-section {
+    padding: 50px 5%;
+  }
+
+  .featured-heading h2 {
+    font-size: 24px;
+    gap: 8px;
+  }
+
+  .featured-heading h2::before,
+  .featured-heading h2::after {
+    width: 22px;
+  }
+
+  .category-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .category-image {
+    height: 250px;
+  }
+
+  .home-featured-heading h2 {
+    font-size: 23px;
+  }
+
+  .home-featured-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .home-featured-image {
+    height: 180px;
+  }
+}

@@ -1,0 +1,257 @@
+
+.admin-orders-page {
+  min-height: 75vh;
+  padding: 65px 20px;
+  background: #F7F5EC;
+}
+
+.admin-orders-container {
+  max-width: 1050px;
+  margin: 0 auto;
+}
+
+.admin-orders-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.admin-orders-heading span {
+  color: #87916B;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.admin-orders-heading h1 {
+  color: #292D22;
+  font-family: "Playfair Display", serif;
+  font-size: 38px;
+  margin: 12px 0;
+}
+
+.admin-orders-heading p {
+  color: #777;
+  font-size: 14px;
+}
+
+.admin-orders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.admin-order-card {
+  padding: 25px;
+  background: #FFFFFF;
+  border: 1px solid #E8E5D8;
+  border-radius: 6px;
+}
+
+.admin-order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #E8E5D8;
+}
+
+.admin-order-header div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.admin-order-header div span {
+  color: #87916B;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.admin-order-header div strong {
+  color: #292D22;
+  font-size: 12px;
+  word-break: break-all;
+}
+
+.admin-order-header select {
+  padding: 10px 13px;
+  border: 1px solid #E8E5D8;
+  border-radius: 4px;
+  background: #F7F5EC;
+  color: #4F5A35;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+}
+
+.admin-order-header select:focus {
+  border-color: #68734A;
+}
+
+.admin-customer-info {
+  padding: 20px 0;
+  border-bottom: 1px solid #E8E5D8;
+}
+
+.admin-customer-info h3 {
+  color: #4F5A35;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.admin-customer-info p {
+  color: #777;
+  font-size: 12px;
+  margin: 7px 0;
+}
+
+.admin-order-products {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: 20px 0;
+}
+
+.admin-order-product {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  color: #555;
+  font-size: 13px;
+}
+
+.admin-order-product strong {
+  color: #292D22;
+  white-space: nowrap;
+}
+
+.admin-order-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding-top: 18px;
+  border-top: 1px solid #E8E5D8;
+  color: #777;
+  font-size: 12px;
+}
+
+.admin-order-footer strong {
+  color: #4F5A35;
+  font-size: 15px;
+}
+
+.admin-orders-error {
+  padding: 15px;
+  background: #FCE8E6;
+  color: #B3261E;
+  border-radius: 4px;
+}
+
+.admin-orders-empty {
+  padding: 40px;
+  background: #FFFFFF;
+  text-align: center;
+  color: #777;
+  border-radius: 6px;
+}
+
+@media (max-width: 600px) {
+  .admin-orders-page {
+    padding: 45px 15px;
+  }
+
+  .admin-orders-heading h1 {
+    font-size: 31px;
+  }
+
+  .admin-order-card {
+    padding: 18px;
+  }
+
+  .admin-order-header {
+    align-items: flex-start;
+  }
+
+  .admin-order-header select {
+    max-width: 140px;
+  }
+
+  .admin-order-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.admin-order-products h3 {
+  font-size: 16px;
+  color: #292D22;
+  margin-bottom: 18px;
+}
+
+.admin-order-product {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 15px 0;
+  border-bottom: 1px solid #E8E5D8;
+}
+
+.admin-order-product-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-width: 0;
+}
+
+.admin-order-product-image {
+  width: 75px;
+  height: 85px;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #F7F5EC;
+  flex-shrink: 0;
+}
+
+.admin-order-product-details {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.admin-order-product-details strong {
+  font-size: 14px;
+  color: #292D22;
+}
+
+.admin-order-product-details span {
+  font-size: 13px;
+  color: #777;
+}
+
+.admin-order-product-total {
+  font-size: 14px;
+  color: #68734A;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .admin-order-product {
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .admin-order-product-image {
+    width: 60px;
+    height: 70px;
+  }
+
+  .admin-order-product-total {
+    font-size: 12px;
+  }
+}

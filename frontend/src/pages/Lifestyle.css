@@ -1,0 +1,145 @@
+
+.lifestyle-page {
+  background: #F7F5EC;
+  min-height: 100vh;
+  padding-bottom: 70px;
+}
+
+.lifestyle-header {
+  text-align: center;
+  padding: 75px 20px 65px;
+  background: #E8E5D8;
+  color: #292D22;
+}
+
+.lifestyle-header svg {
+  color: #68734A;
+  margin-bottom: 12px;
+}
+
+.lifestyle-header > span {
+  display: block;
+  color: #68734A;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.lifestyle-header h1 {
+  font-family: "Playfair Display", serif;
+  font-size: 45px;
+  margin: 15px 0;
+}
+
+.lifestyle-header p {
+  color: #777;
+  font-size: 14px;
+}
+
+.lifestyle-categories {
+  padding: 65px 7%;
+}
+
+.lifestyle-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.lifestyle-heading > span {
+  color: #87916B;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.lifestyle-heading h2 {
+  color: #292D22;
+  font-family: "Playfair Display", serif;
+  font-size: 32px;
+  margin-top: 10px;
+}
+
+.lifestyle-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.lifestyle-card {
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  text-decoration: none;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.lifestyle-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px rgba(41, 45, 34, 0.12);
+}
+
+.lifestyle-image {
+  height: 230px;
+  overflow: hidden;
+}
+
+.lifestyle-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+
+.lifestyle-card:hover .lifestyle-image img {
+  transform: scale(1.06);
+}
+
+.lifestyle-info {
+  padding: 22px;
+}
+
+.lifestyle-info h3 {
+  color: #292D22;
+  font-family: "Playfair Display", serif;
+  font-size: 19px;
+  margin-bottom: 9px;
+}
+
+.lifestyle-info p {
+  color: #777;
+  font-size: 13px;
+  margin-bottom: 17px;
+}
+
+.lifestyle-info span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #68734A;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  .lifestyle-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 550px) {
+  .lifestyle-header {
+    padding: 55px 18px;
+  }
+
+  .lifestyle-header h1 {
+    font-size: 34px;
+  }
+
+  .lifestyle-categories {
+    padding: 45px 5%;
+  }
+
+  .lifestyle-grid {
+    grid-template-columns: 1fr;
+  }
+}

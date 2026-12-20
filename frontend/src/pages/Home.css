@@ -1,0 +1,425 @@
+
+/* ==============================
+   OLIVÉ - HERO SECTION
+============================== */
+
+.hero-section {
+  width: min(1200px, 92%);
+  min-height: 570px;
+  margin: 45px auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 55px;
+}
+
+.hero-content {
+  padding: 25px 0;
+}
+
+/* Brand Tagline */
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #68734A;
+  background: #E8E5D8;
+  padding: 10px 16px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  margin-bottom: 28px;
+}
+
+/* Main Heading */
+
+.hero-content h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(38px, 5vw, 59px);
+  line-height: 1.15;
+  color: #292D22;
+  font-weight: 600;
+}
+
+.hero-content h1 span {
+  color: #68734A;
+  font-style: italic;
+}
+
+/* Description */
+
+.hero-content > p {
+  max-width: 450px;
+  color: #77796D;
+  line-height: 1.9;
+  font-size: 14px;
+  margin-top: 23px;
+}
+
+/* Hero Buttons */
+
+.hero-buttons {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  margin-top: 32px;
+}
+
+.shop-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  padding: 15px 24px;
+  background: #68734A;
+  color: white;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 4px;
+  transition: 0.3s ease;
+}
+
+.shop-button:hover {
+  background: #4F5A35;
+  transform: translateY(-2px);
+}
+
+.explore-button {
+  color: #68734A;
+  font-size: 13px;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.explore-button:hover {
+  color: #4F5A35;
+}
+
+/* Hero Benefits */
+
+.hero-benefits {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin-top: 55px;
+}
+
+.hero-benefit {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #68734A;
+}
+
+.hero-benefit div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.hero-benefit strong {
+  font-size: 11px;
+  color: #292D22;
+  font-weight: 600;
+}
+
+.hero-benefit small {
+  font-size: 10px;
+  color: #929386;
+}
+
+/* Hero Image */
+
+.hero-image {
+  height: 500px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 5px;
+  background: #E8E5D8;
+}
+
+.hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.hero-image:hover img {
+  transform: scale(1.04);
+}
+
+/* Image Label */
+
+.image-label {
+  position: absolute;
+  bottom: 25px;
+  left: 25px;
+  background: #F7F5EC;
+  padding: 17px 23px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.image-label span {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: #68734A;
+}
+
+.image-label strong {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  color: #292D22;
+}
+
+/* ==============================
+   TABLET RESPONSIVE
+============================== */
+
+@media (max-width: 900px) {
+  .hero-section {
+    gap: 30px;
+  }
+
+  .hero-benefits {
+    gap: 16px;
+  }
+
+  .hero-image {
+    height: 440px;
+  }
+}
+
+/* ==============================
+   MOBILE RESPONSIVE
+============================== */
+
+@media (max-width: 768px) {
+  .hero-section {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    margin: 25px auto;
+  }
+
+  .hero-content {
+    padding: 15px 0;
+  }
+
+  .hero-content h1 {
+    font-size: 42px;
+  }
+
+  .hero-content > p {
+    font-size: 13px;
+  }
+
+  .hero-image {
+    height: 380px;
+  }
+
+  .hero-benefits {
+    margin-top: 35px;
+    gap: 20px;
+  }
+}
+
+/* Small Mobile */
+
+@media (max-width: 420px) {
+  .hero-content h1 {
+    font-size: 36px;
+  }
+
+  .hero-buttons {
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+
+  .shop-button {
+    padding: 13px 17px;
+  }
+
+  .explore-button {
+    font-size: 12px;
+  }
+
+  .hero-image {
+    height: 320px;
+  }
+
+  .hero-benefits {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+
+  .image-label {
+    bottom: 15px;
+    left: 15px;
+    padding: 13px 17px;
+  }
+}
+
+/* ==============================
+   HOME OFFERS SECTION
+============================== */
+
+.home-offers-section {
+  width: 100%;
+  padding: 55px 6% 75px;
+  background: #F7F5EC;
+}
+
+.offers-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.offer-banner {
+  min-height: 220px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  border-radius: 8px;
+  padding: 25px 35px;
+}
+
+.fashion-offer {
+  background: #EAD8CE;
+}
+
+.lifestyle-offer {
+  background: #DCE3D2;
+}
+
+.offer-content {
+  position: relative;
+  z-index: 2;
+  width: 65%;
+}
+
+.offer-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #68734A;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-bottom: 15px;
+}
+
+.offer-content h2 {
+  color: #292D22;
+  font-family: "Playfair Display", serif;
+  font-size: 39px;
+  font-weight: 700;
+  margin: 0 0 5px;
+}
+
+.offer-content h3 {
+  color: #454B36;
+  font-size: 17px;
+  margin: 0 0 10px;
+}
+
+.offer-content p {
+  color: #55584D;
+  font-size: 12px;
+  line-height: 1.7;
+  max-width: 240px;
+  margin-bottom: 18px;
+}
+
+.offer-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: #45543A;
+  color: #fff;
+  text-decoration: none;
+  padding: 11px 17px;
+  border-radius: 25px;
+  font-size: 11px;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.offer-button:hover {
+  background: #292D22;
+  transform: translateY(-2px);
+}
+
+.offer-banner img {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 63%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.92;
+  mask-image: linear-gradient(to right, transparent, black 30%);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 30%);
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 768px) {
+  .home-offers-section {
+    padding: 35px 5%;
+  }
+
+  .offers-container {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .offer-banner {
+    min-height: 240px;
+    padding: 22px;
+  }
+
+  .offer-content h2 {
+    font-size: 32px;
+  }
+
+  .offer-content h3 {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 450px) {
+  .offer-banner {
+    min-height: 220px;
+    padding: 18px;
+  }
+
+  .offer-content {
+    width: 70%;
+  }
+
+  .offer-content h2 {
+    font-size: 27px;
+  }
+
+  .offer-content p {
+    font-size: 11px;
+  }
+
+  .offer-banner img {
+    width: 40%;
+  }
+}

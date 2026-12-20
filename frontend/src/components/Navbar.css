@@ -1,0 +1,286 @@
+
+/* =================================
+   OLIVÉ - NAVBAR
+================================= */
+
+.navbar {
+  width: 100%;
+  background: #F7F5EC;
+  border-bottom: 1px solid #E8E5D8;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar-container {
+  width: min(1200px, 92%);
+  height: 82px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Brand Logo */
+
+.navbar-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-family: "Playfair Display", serif;
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  color: #68734A;
+  line-height: 1;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.navbar-logo span {
+  color: #68734A;
+}
+
+.navbar-logo small {
+  font-family: "DM Sans", sans-serif;
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  color: #777B65;
+}
+
+/* Desktop Navigation */
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.navbar-links a {
+  font-size: 13px;
+  font-weight: 500;
+  color: #555A49;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.navbar-links a:hover {
+  color: #68734A;
+}
+
+/* Navbar Actions */
+
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.navbar-actions button,
+.navbar-actions a {
+  border: none;
+  background: transparent;
+  color: #292D22;
+  display: flex;
+  align-items: center;
+  position: relative;
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.navbar-actions button:hover,
+.navbar-actions a:hover {
+  color: #68734A;
+}
+
+/* Cart Count */
+
+.cart-count {
+  position: absolute;
+  top: -9px;
+  right: -10px;
+  background: #68734A;
+  color: white;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Mobile Menu Button */
+
+.mobile-menu {
+  display: none !important;
+}
+
+/* Mobile Navigation */
+
+.mobile-nav {
+  display: none;
+}
+
+/* Search Panel */
+
+.navbar-search-panel {
+  width: 100%;
+  padding: 18px 5%;
+  background: #FFFFFF;
+  border-top: 1px solid #E8E5D8;
+  box-shadow: 0 8px 18px rgba(41, 45, 34, 0.06);
+}
+
+.navbar-search-panel form {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 650px;
+  margin: 0 auto;
+  padding: 10px 15px;
+  border: 1px solid #D8DCCB;
+  border-radius: 4px;
+}
+
+.navbar-search-panel form > svg {
+  color: #68734A;
+  flex-shrink: 0;
+}
+
+.navbar-search-panel input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #292D22;
+  font-size: 14px;
+}
+
+.navbar-search-panel form button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 3px;
+  background: #68734A;
+  color: #FFFFFF;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.navbar-search-panel form button:hover {
+  background: #4F5A35;
+}
+
+/* =================================
+   RESPONSIVE - TABLET & MOBILE
+================================= */
+
+@media (max-width: 768px) {
+
+  .navbar-container {
+    width: 92%;
+    height: 70px;
+  }
+
+  /* Hide Desktop Links */
+
+  .navbar-links {
+    display: none;
+  }
+
+  /* Show Hamburger Button */
+
+  .mobile-menu {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .navbar-actions {
+    gap: 17px;
+  }
+
+  .navbar-logo {
+    font-size: 24px;
+    letter-spacing: 2px;
+  }
+
+  .navbar-logo small {
+    font-size: 8px;
+    letter-spacing: 1.5px;
+  }
+
+  /* Mobile Dropdown Navigation */
+
+  .mobile-nav {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: 12px 6% 22px;
+    background: #F7F5EC;
+    border-top: 1px solid #E8E5D8;
+    box-shadow: 0 10px 18px rgba(41, 45, 34, 0.08);
+  }
+
+  .mobile-nav a {
+    display: block;
+    padding: 13px 5px;
+    color: #555A49;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    border-bottom: 1px solid #E8E5D8;
+    transition: color 0.2s ease;
+  }
+
+  .mobile-nav a:hover {
+    color: #68734A;
+  }
+
+  .mobile-nav-divider {
+    height: 1px;
+    background: #D8DCCB;
+    margin: 10px 0;
+  }
+
+  .mobile-nav-label {
+    color: #87916B;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    padding: 5px;
+  }
+}
+
+/* Small Mobile */
+
+@media (max-width: 400px) {
+
+  .navbar-container {
+    height: 65px;
+  }
+
+  .navbar-actions {
+    gap: 14px;
+  }
+
+  .navbar-logo {
+    font-size: 22px;
+  }
+
+  .navbar-logo small {
+    font-size: 7px;
+  }
+
+  .mobile-nav {
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+
+}

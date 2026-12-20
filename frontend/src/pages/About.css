@@ -1,0 +1,168 @@
+
+.about-page {
+  background: #F7F5EC;
+  color: #292D22;
+  font-family: "DM Sans", sans-serif;
+}
+
+/* Hero Section */
+.about-hero {
+  min-height: 420px;
+  padding: 100px 20px;
+  background: #E8E5D8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.about-hero span,
+.about-label {
+  color: #68734A;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.about-hero h1 {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(42px, 6vw, 68px);
+  line-height: 1.15;
+  margin: 22px 0;
+  color: #4F5A35;
+}
+
+.about-hero p {
+  max-width: 560px;
+  color: #777968;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+/* Story Section */
+.about-story {
+  max-width: 1150px;
+  margin: auto;
+  padding: 100px 30px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 70px;
+}
+
+.about-story-content h2,
+.about-section-heading h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 38px;
+  line-height: 1.3;
+  color: #4F5A35;
+  margin: 20px 0;
+}
+
+.about-story-content p {
+  color: #777968;
+  font-size: 14px;
+  line-height: 2;
+  margin-bottom: 15px;
+}
+
+.about-story-image img {
+  width: 100%;
+  height: 390px;
+  object-fit: cover;
+  border-radius: 5px;
+}
+
+/* Values Section */
+.about-values {
+  padding: 85px 30px 100px;
+  background: #E8E5D8;
+  text-align: center;
+}
+
+.about-values-grid {
+  max-width: 1100px;
+  margin: 55px auto 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.about-value-card {
+  background: #F7F5EC;
+  padding: 45px 25px;
+  border-radius: 5px;
+  transition: transform 0.3s ease;
+}
+
+.about-value-card:hover {
+  transform: translateY(-7px);
+}
+
+.about-value-card svg {
+  color: #68734A;
+  margin-bottom: 20px;
+}
+
+.about-value-card h3 {
+  font-family: "Playfair Display", serif;
+  color: #4F5A35;
+  font-size: 21px;
+  margin-bottom: 12px;
+}
+
+.about-value-card p {
+  color: #777968;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* Quote Section */
+.about-quote {
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.about-quote h2 {
+  font-family: "Playfair Display", serif;
+  color: #4F5A35;
+  font-size: 32px;
+}
+
+.about-quote p {
+  color: #777968;
+  font-size: 14px;
+  margin-top: 15px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .about-story {
+    grid-template-columns: 1fr;
+    gap: 35px;
+    padding: 65px 22px;
+  }
+
+  .about-story-image img {
+    height: 280px;
+  }
+
+  .about-values-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-story-content h2,
+  .about-section-heading h2 {
+    font-size: 30px;
+  }
+
+  .about-hero {
+    min-height: 350px;
+    padding: 70px 20px;
+  }
+
+  .about-quote h2 {
+    font-size: 25px;
+  }
+}
