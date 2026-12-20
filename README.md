@@ -1,72 +1,136 @@
 # OLIVÉ – E-Commerce Store
 
-**LIVE BEAUTIFULLY.**
+<h3 align="center">LIVE BEAUTIFULLY.</h3>
 
-OLIVÉ is a modern, responsive full-stack e-commerce web application designed to provide a smooth and elegant online shopping experience. It allows customers to explore products, manage their shopping cart, place orders, and track their purchases.
+<p align="center">
+  A modern, elegant and responsive full-stack e-commerce web application.
+</p>
 
-## ✨ Features
+<p align="center">
+  <img src="frontend/src/assets/hero.png" alt="OLIVÉ E-Commerce Store" width="100%">
+</p>
 
-### Customer Features
+<p align="center">
+  <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React">
+  <img src="https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=node.js&logoColor=white" alt="Node.js">
+  <img src="https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white" alt="Express">
+  <img src="https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white" alt="MongoDB">
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript">
+</p>
+
+---
+
+## 📌 Project Overview
+
+**OLIVÉ** is a full-stack e-commerce web application developed to provide customers with a simple, elegant and user-friendly online shopping experience.
+
+The application includes customer authentication, product browsing, shopping cart management, order placement and an administrative dashboard for managing products and customer orders.
+
+Designed with a minimal olive-green and warm-cream colour palette, OLIVÉ delivers a modern shopping experience across desktop, tablet and mobile devices.
+
+## ✨ Key Features
+
+### 🛍️ Customer Features
+
 - User Registration and Login
-- Browse and Search Products
+- Browse All Products
+- Search Products
 - Filter Products by Category
 - View Detailed Product Information
+- Product Ratings and Customer Reviews
+- View Product Offers and Discounts
 - Add Products to Shopping Cart
 - Update Cart Quantities
-- View Product Offers and Ratings
-- Secure Checkout
-- Place Orders
-- View Order History and Status
+- View Order Summary
+- Checkout and Place Orders
+- View Order History
+- Track Order Status
 
-### Admin Features
+### ⚙️ Admin Features
+
 - Admin Authentication
 - Add New Products
-- Edit Product Details
+- Edit Existing Products
 - Delete Products
-- Manage Product Prices and Offers
+- Manage Product Prices and Offer Prices
 - Manage Product Stock
+- Manage Product Categories
 - View Customer Orders
 - Update Order Status
 
 ## 🛠️ Technologies Used
 
-### Frontend
-- React.js
-- Vite
-- JavaScript
-- CSS3
-- React Router DOM
-- Axios
-- Lucide React
+| Category | Technologies |
+|---|---|
+| Frontend | React.js, Vite, JavaScript |
+| Styling | CSS3 |
+| Routing | React Router DOM |
+| HTTP Client | Axios |
+| Icons | Lucide React |
+| Backend | Node.js, Express.js |
+| Database | MongoDB Atlas |
+| ODM | Mongoose |
+| Authentication | JSON Web Token (JWT) |
+| Development Tools | VS Code, Git, GitHub, MongoDB Compass |
 
-### Backend
-- Node.js
-- Express.js
-- MongoDB
-- Mongoose
-- JSON Web Token (JWT)
+## 🎨 UI & Design
 
-### Tools
-- Visual Studio Code
-- MongoDB Atlas
-- MongoDB Compass
-- Git & GitHub
-
-## 🎨 Design
-
-- Minimal and elegant interface
-- Olive green and warm cream colour palette
-- Responsive layouts for desktop, tablet and mobile
+- Clean and minimal interface
+- Elegant olive-green and cream colour palette
+- Modern typography
+- Responsive product layouts
 - User-friendly navigation
-- Modern product cards and shopping experience
+- Consistent buttons and interactive elements
+- Mobile, tablet and desktop support
 
-## ⚙️ Installation and Setup
+## 📂 Project Structure
+
+```text
+ECommerce_Store/
+│
+├── backend/
+│   ├── config/
+│   ├── controllers/
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   ├── .gitignore
+│   ├── package.json
+│   └── server.js
+│
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── assets/
+│   │   ├── components/
+│   │   ├── context/
+│   │   ├── pages/
+│   │   ├── services/
+│   │   ├── App.jsx
+│   │   ├── App.css
+│   │   └── index.css
+│   └── package.json
+│
+├── .gitignore
+├── package.json
+├── package-lock.json
+└── README.md
+```
+
+## 🚀 Installation and Setup
+
+### Prerequisites
+
+- Node.js
+- npm
+- MongoDB Atlas account
+- Git
 
 ### 1. Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-cd ECommerce_Store
+git clone https://github.com/sivasankavi-sripirahas/OLIVE_ECommerce_Store.git
+cd OLIVE_ECommerce_Store
 ```
 
 ### 2. Backend Setup
@@ -76,7 +140,7 @@ cd backend
 npm install
 ```
 
-Create a `.env` file inside the backend folder:
+Create a `.env` file inside the `backend` folder.
 
 ```env
 PORT=5000
@@ -84,11 +148,11 @@ MONGO_URI=your_mongodb_connection_string
 JWT_SECRET=your_jwt_secret
 ```
 
-Start the backend using the development script configured in `package.json`.
+Start the backend using the appropriate script defined in `backend/package.json`.
 
 ### 3. Frontend Setup
 
-Open another terminal:
+Open a separate terminal:
 
 ```bash
 cd frontend
@@ -96,25 +160,29 @@ npm install
 npm run dev
 ```
 
-The frontend uses the API base URL:
+The frontend API base URL is:
 
 ```text
 http://localhost:5000/api
 ```
 
-## 🔐 Security
+Make sure the backend server and MongoDB connection are running before testing the application.
 
-- Password-based user authentication
-- JWT-based authentication
+## 🔐 Authentication & Security
+
+- JWT-based user authentication
 - Role-based admin access
+- Protected routes and API endpoints
 - Environment variables for sensitive configuration
+- Password handling through the authentication system
 
 ## 📱 Responsive Design
 
-OLIVÉ is designed to work across:
-- Desktop
-- Tablet
-- Mobile
+OLIVÉ is designed to provide a consistent shopping experience on:
+
+- Desktop computers
+- Tablets
+- Mobile devices
 
 ## 👩‍💻 Developer
 
@@ -122,8 +190,12 @@ OLIVÉ is designed to work across:
 
 BSc (Hons) in Software Engineering
 
-## 🌿 Brand
+GitHub: [@sivasankavi-sripirahas](https://github.com/sivasankavi-sripirahas)
 
-**OLIVÉ – LIVE BEAUTIFULLY.**
+---
 
-An elegant shopping experience for everyday essentials.
+<p align="center">
+  <strong>OLIVÉ – LIVE BEAUTIFULLY.</strong>
+  <br>
+  An elegant shopping experience for everyday essentials.
+</p>
