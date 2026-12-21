@@ -237,3 +237,20 @@
   background: #FCE5E3;
   color: #B3261E;
 }
+
+/* ORDER PRODUCT VARIANTS */
+
+.order-product-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.order-product-variant {
+  color: #68734A;
+  font-weight: 500;
+}
+
+.order-product-total {
+  white-space: nowrap;
+}

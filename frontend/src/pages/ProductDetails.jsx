@@ -8,12 +8,22 @@ import {
   CheckCircle,
   XCircle,
   Send,
+  X,
+  Ruler,
 } from "lucide-react";
 
 import API from "../services/api";
 import oliveHeadphones from "../assets/olive-headphones.jpg";
 import { useCart } from "../context/CartContext";
 import "./ProductDetails.css";
+
+const colourHex = {
+  Black: "#292D22",
+  Cream: "#F2E8D5",
+  Olive: "#68734A",
+  Pink: "#B9A1A1",
+  White: "#FFFFFF",
+};
 
 function ProductDetails() {
   const { id } = useParams();
@@ -26,13 +36,18 @@ function ProductDetails() {
   const [error, setError] = useState("");
   const [addedMessage, setAddedMessage] = useState("");
 
+  // Size and Colour
+  const [selectedSize, setSelectedSize] = useState("");
+  const [selectedColour, setSelectedColour] = useState("");
+  const [selectionError, setSelectionError] = useState("");
+  const [showSizeGuide, setShowSizeGuide] = useState(false);
+
   // Review states
   const [rating, setRating] = useState(5);
   const [comment, setComment] = useState("");
   const [reviewMessage, setReviewMessage] = useState("");
   const [reviewError, setReviewError] = useState("");
   const [reviewLoading, setReviewLoading] = useState(false);
-
 
   const token = localStorage.getItem("token");
 
@@ -44,8 +59,18 @@ function ProductDetails() {
         setError("");
 
         const response = await API.get(`/products/${id}`);
-        setProduct(response.data.product);
+        const fetchedProduct = response.data.product;
+
+        setProduct(fetchedProduct);
         setQuantity(1);
+        setSelectedSize("");
+        setSelectedColour("");
+        setSelectionError("");
+        setAddedMessage("");
+
+        console.log("PRODUCT DATA:", fetchedProduct);
+        console.log("SIZES:", fetchedProduct.sizes);
+        console.log("COLOURS:", fetchedProduct.colours);
       } catch (error) {
         setError(
           error.response?.data?.message ||
@@ -59,11 +84,33 @@ function ProductDetails() {
     fetchProduct();
   }, [id]);
 
+  // Validate Product Options
+  const validateSelections = () => {
+    if (sizes.length > 0 && !selectedSize) {
+      setSelectionError("Please select a size.");
+      return false;
+    }
+
+    if (colours.length > 0 && !selectedColour) {
+      setSelectionError("Please select a colour.");
+      return false;
+    }
+
+    setSelectionError("");
+    return true;
+  };
+
   // Add to Cart
   const handleAddToCart = () => {
-    if (!product || Number(product.stock) < 1) return;
+    if (!product || stockCount < 1) return;
 
-    addToCart(product, quantity);
+    if (!validateSelections()) return;
+
+    addToCart(product, quantity, {
+      size: selectedSize,
+      colour: selectedColour,
+    });
+
     setAddedMessage("Product added to cart successfully!");
 
     setTimeout(() => {
@@ -73,15 +120,19 @@ function ProductDetails() {
 
   // Buy Now
   const handleBuyNow = () => {
-    if (!product || Number(product.stock) < 1) return;
+    if (!product || stockCount < 1) return;
 
-    addToCart(product, quantity);
+    if (!validateSelections()) return;
+
+    addToCart(product, quantity, {
+      size: selectedSize,
+      colour: selectedColour,
+    });
+
     navigate("/checkout");
   };
 
-  
-
-  // Submit or Update Review
+  // Submit Review
   const handleReviewSubmit = async (event) => {
     event.preventDefault();
 
@@ -114,7 +165,8 @@ function ProductDetails() {
       setRating(5);
 
       setReviewMessage(
-        response.data.message || "Review submitted successfully!"
+        response.data.message ||
+          "Review submitted successfully!"
       );
     } catch (error) {
       setReviewError(
@@ -128,7 +180,11 @@ function ProductDetails() {
 
   // Loading
   if (loading) {
-    return <p className="product-message">Loading product...</p>;
+    return (
+      <p className="product-message">
+        Loading product...
+      </p>
+    );
   }
 
   // Error
@@ -136,8 +192,14 @@ function ProductDetails() {
     return (
       <div className="product-message">
         <h2>Product Not Found</h2>
-        <p>{error || "This product is unavailable."}</p>
-        <Link to="/shop">Back to Shop</Link>
+
+        <p>
+          {error || "This product is unavailable."}
+        </p>
+
+        <Link to="/shop">
+          Back to Shop
+        </Link>
       </div>
     );
   }
@@ -175,9 +237,22 @@ function ProductDetails() {
   const reviews = product.reviews || [];
 
   // Stock
-  const stockCount = Math.max(0, Number(product.stock) || 0);
+  const stockCount = Math.max(
+    0,
+    Number(product.stock) || 0
+  );
+
   const inStock = stockCount > 0;
   const isLowStock = inStock && stockCount <= 5;
+
+  // Product Sizes and Colours
+  const sizes = Array.isArray(product.sizes)
+    ? product.sizes
+    : [];
+
+  const colours = Array.isArray(product.colours)
+    ? product.colours
+    : [];
 
   return (
     <main className="product-details-page">
@@ -195,6 +270,17 @@ function ProductDetails() {
           {/* Product Image */}
           <div className="product-details-image">
 
+            {/* Only One Badge */}
+            {product.isNewArrival ? (
+              <span className="details-new-badge">
+                NEW ARRIVAL
+              </span>
+            ) : product.isBestSeller ? (
+              <span className="details-best-badge">
+                BEST SELLER
+              </span>
+            ) : null}
+
             <img
               src={productImage}
               alt={product.name}
@@ -209,28 +295,11 @@ function ProductDetails() {
                 {discountPercentage}% OFF
               </span>
             )}
-
           </div>
 
           {/* Product Information */}
           <div className="product-details-info">
 
-            {/* Product Badges */}
-            <div className="product-badges">
-              {product.isNewArrival && (
-                <span className="details-new-badge">
-                  NEW ARRIVAL
-                </span>
-              )}
-
-              {product.isBestSeller && (
-                <span className="details-best-badge">
-                  BEST SELLER
-                </span>
-              )}
-            </div>
-
-            {/* Category */}
             <span className="product-category">
               {product.category}
               {product.subcategory &&
@@ -272,7 +341,6 @@ function ProductDetails() {
 
             {/* Product Price */}
             <div className="product-details-pricing">
-
               {hasOffer ? (
                 <>
                   <strong className="product-offer-price">
@@ -292,7 +360,6 @@ function ProductDetails() {
                   Rs. {originalPrice.toLocaleString("en-LK")}
                 </strong>
               )}
-
             </div>
 
             {/* Stock Status */}
@@ -326,12 +393,95 @@ function ProductDetails() {
               </p>
             )}
 
+            {/* Select Size */}
+            {sizes.length > 0 && (
+              <div className="product-variant-section">
+                <div className="variant-heading">
+                  <span>Select Size</span>
+
+                  <button
+                    type="button"
+                    className="size-guide-button"
+                    onClick={() => setShowSizeGuide(true)}
+                  >
+                    <Ruler size={15} />
+                    Size Guide
+                  </button>
+                </div>
+
+                <div className="product-size-options">
+                  {sizes.map((size) => (
+                    <button
+                      type="button"
+                      key={size}
+                      className={`product-size-button ${
+                        selectedSize === size ? "selected" : ""
+                      }`}
+                      onClick={() => {
+                        setSelectedSize(size);
+                        setSelectionError("");
+                      }}
+                    >
+                      {size}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Select Colour */}
+            {colours.length > 0 && (
+              <div className="product-variant-section">
+                <div className="variant-heading">
+                  <span>Select Colour</span>
+
+                  {selectedColour && (
+                    <span className="selected-colour-name">
+                      {selectedColour}
+                    </span>
+                  )}
+                </div>
+
+                <div className="product-colour-options">
+                  {colours.map((colour) => (
+                    <button
+                      type="button"
+                      key={colour}
+                      className={`product-colour-button ${
+                        selectedColour === colour
+                          ? "selected"
+                          : ""
+                      }`}
+                      style={{
+                        "--colour-value":
+                          colourHex[colour] || colour,
+                      }}
+                      onClick={() => {
+                        setSelectedColour(colour);
+                        setSelectionError("");
+                      }}
+                      aria-label={`Select ${colour}`}
+                      title={colour}
+                    >
+                      <span />
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Selection Error */}
+            {selectionError && (
+              <p className="variant-error-message">
+                {selectionError}
+              </p>
+            )}
+
             {/* Quantity */}
             <div className="quantity-control">
               <span>Quantity</span>
 
               <div className="quantity-buttons">
-
                 <button
                   type="button"
                   disabled={!inStock || quantity <= 1}
@@ -359,13 +509,11 @@ function ProductDetails() {
                 >
                   +
                 </button>
-
               </div>
             </div>
 
             {/* Action Buttons */}
             <div className="product-action-buttons">
-
               <button
                 type="button"
                 className="add-to-cart-button"
@@ -384,10 +532,7 @@ function ProductDetails() {
               >
                 Buy Now
               </button>
-
             </div>
-
-
 
             {/* Cart Success Message */}
             {addedMessage && (
@@ -398,7 +543,6 @@ function ProductDetails() {
 
             {/* Product Information */}
             <section className="product-information">
-
               <details className="information-item">
                 <summary>PRODUCT INFORMATION</summary>
 
@@ -414,45 +558,138 @@ function ProductDetails() {
                 <summary>DELIVERY INFORMATION</summary>
 
                 <div className="information-content">
-
                   <h4>
-                    2 - 3 Working Days from the date of product
-                    availability
+                    2 - 3 Working Days from the date of
+                    product availability
                   </h4>
 
                   <p>
-                    We work with trusted and exceptional courier
-                    services to make sure your order is received
-                    safely on time. Delivery times will be from
-                    Monday to Saturday and will not occur on
-                    Sundays &amp; Mercantile Holidays. There is an
-                    additional cost for delivery. Any orders placed
-                    on weekends will be dispatched on Monday.
-                    We will try our best to accommodate any special
-                    delivery instructions; however this may cause
-                    an extra delay from our normal delivery timings.
+                    We work with trusted and exceptional
+                    courier services to make sure your order
+                    is received safely on time. Delivery times
+                    will be from Monday to Saturday and will
+                    not occur on Sundays &amp; Mercantile
+                    Holidays. There is an additional cost for
+                    delivery. Any orders placed on weekends
+                    will be dispatched on Monday. We will try
+                    our best to accommodate any special
+                    delivery instructions; however this may
+                    cause an extra delay from our normal
+                    delivery timings.
                   </p>
 
                   <p>
-                    * We will try our best to deliver orders within
-                    the allocated delivery time. However there may
-                    be unforeseen circumstances that may cause a
-                    delivery to be delayed. If this occurs we
-                    apologize in advance and will aim to get the
-                    order to you as soon as we can.
+                    * We will try our best to deliver orders
+                    within the allocated delivery time.
+                    However there may be unforeseen
+                    circumstances that may cause a delivery
+                    to be delayed. If this occurs we
+                    apologize in advance and will aim to get
+                    the order to you as soon as we can.
                   </p>
-
                 </div>
               </details>
-
             </section>
-
           </div>
         </section>
 
+        {/* Size Guide Modal */}
+        {showSizeGuide && (
+          <div
+            className="size-guide-overlay"
+            onClick={() => setShowSizeGuide(false)}
+          >
+            <div
+              className="size-guide-modal"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="size-guide-title"
+              onClick={(event) => event.stopPropagation()}
+            >
+              <button
+                type="button"
+                className="size-guide-close"
+                onClick={() => setShowSizeGuide(false)}
+                aria-label="Close size guide"
+              >
+                <X size={21} />
+              </button>
+
+              <span className="size-guide-eyebrow">
+                OLIVÉ SIZE GUIDE
+              </span>
+
+              <h2 id="size-guide-title">
+                Find Your Perfect Fit
+              </h2>
+
+              <p>
+                Use this general clothing size guide to help
+                choose your size.
+              </p>
+
+              <div className="size-guide-table-wrapper">
+                <table className="size-guide-table">
+                  <thead>
+                    <tr>
+                      <th>Size</th>
+                      <th>Bust (in)</th>
+                      <th>Waist (in)</th>
+                      <th>Hip (in)</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    <tr>
+                      <td>XS</td>
+                      <td>30–32</td>
+                      <td>24–26</td>
+                      <td>33–35</td>
+                    </tr>
+                    <tr>
+                      <td>S</td>
+                      <td>32–34</td>
+                      <td>26–28</td>
+                      <td>35–37</td>
+                    </tr>
+                    <tr>
+                      <td>M</td>
+                      <td>34–36</td>
+                      <td>28–30</td>
+                      <td>37–39</td>
+                    </tr>
+                    <tr>
+                      <td>L</td>
+                      <td>36–38</td>
+                      <td>30–32</td>
+                      <td>39–41</td>
+                    </tr>
+                    <tr>
+                      <td>XL</td>
+                      <td>38–40</td>
+                      <td>32–34</td>
+                      <td>41–43</td>
+                    </tr>
+                    <tr>
+                      <td>XXL</td>
+                      <td>40–42</td>
+                      <td>34–36</td>
+                      <td>43–45</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <small>
+                Measurements are general guidelines. Actual
+                sizing may vary depending on the product.
+              </small>
+            </div>
+          </div>
+        )}
+
         {/* Customer Reviews */}
         <section className="customer-reviews-section">
-
           <div className="reviews-heading">
             <span>CUSTOMER FEEDBACK</span>
 
@@ -465,7 +702,6 @@ function ProductDetails() {
 
           {/* Average Rating */}
           <div className="reviews-summary">
-
             <strong>{ratingValue.toFixed(1)}</strong>
 
             <div>
@@ -490,12 +726,10 @@ function ProductDetails() {
 
               <p>{reviewCount} customer reviews</p>
             </div>
-
           </div>
 
           {/* Review Form */}
           <div className="review-form-container">
-
             <h3>Write a Review</h3>
 
             {token ? (
@@ -503,7 +737,6 @@ function ProductDetails() {
                 className="review-form"
                 onSubmit={handleReviewSubmit}
               >
-
                 <label>Your Rating</label>
 
                 <div className="review-star-selector">
@@ -517,9 +750,7 @@ function ProductDetails() {
                       <Star
                         size={30}
                         fill={
-                          star <= rating
-                            ? "currentColor"
-                            : "none"
+                          star <= rating ? "currentColor" : "none"
                         }
                         className={
                           star <= rating
@@ -557,12 +788,10 @@ function ProductDetails() {
                   disabled={reviewLoading}
                 >
                   <Send size={16} />
-
                   {reviewLoading
                     ? "Submitting..."
                     : "Submit Review"}
                 </button>
-
               </form>
             ) : (
               <p className="review-login-message">
@@ -582,13 +811,13 @@ function ProductDetails() {
                 {reviewError}
               </p>
             )}
-
           </div>
 
           {/* Reviews List */}
           <div className="reviews-list">
-
-            <h3>Customer Reviews ({reviewCount})</h3>
+            <h3>
+              Customer Reviews ({reviewCount})
+            </h3>
 
             {reviews.length === 0 ? (
               <p className="no-reviews-message">
@@ -601,9 +830,7 @@ function ProductDetails() {
                   className="review-card"
                   key={review._id || index}
                 >
-
                   <div className="review-card-header">
-
                     <div className="review-avatar">
                       {(review.name || "C")
                         .charAt(0)
@@ -611,7 +838,9 @@ function ProductDetails() {
                     </div>
 
                     <div>
-                      <h4>{review.name || "Customer"}</h4>
+                      <h4>
+                        {review.name || "Customer"}
+                      </h4>
 
                       <div className="product-rating-stars">
                         {[1, 2, 3, 4, 5].map((star) => (
@@ -632,7 +861,6 @@ function ProductDetails() {
                         ))}
                       </div>
                     </div>
-
                   </div>
 
                   <p className="review-comment">
@@ -646,14 +874,11 @@ function ProductDetails() {
                         ).toLocaleDateString("en-GB")
                       : ""}
                   </small>
-
                 </article>
               ))
             )}
-
           </div>
         </section>
-
       </div>
     </main>
   );

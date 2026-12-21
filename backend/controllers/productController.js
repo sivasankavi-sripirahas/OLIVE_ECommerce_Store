@@ -59,6 +59,8 @@ export const createProduct = async (req, res) => {
       stock,
       isNewArrival,
       isBestSeller,
+      sizes,
+      colours,
     } = req.body;
 
     if (!name || !description || price === undefined || !category) {
@@ -69,6 +71,7 @@ export const createProduct = async (req, res) => {
     }
 
     const originalPrice = Number(price);
+
     const discountPrice =
       offerPrice === "" || offerPrice === null || offerPrice === undefined
         ? null
@@ -104,6 +107,10 @@ export const createProduct = async (req, res) => {
       stock: stock === undefined ? 0 : Number(stock),
       isNewArrival: Boolean(isNewArrival),
       isBestSeller: Boolean(isBestSeller),
+
+      // Sizes and Colours
+      sizes: Array.isArray(sizes) ? sizes : [],
+      colours: Array.isArray(colours) ? colours : [],
     });
 
     res.status(201).json({
@@ -149,6 +156,21 @@ export const updateProduct = async (req, res) => {
       }
     });
 
+    // Update Sizes
+    if (req.body.sizes !== undefined) {
+      product.sizes = Array.isArray(req.body.sizes)
+        ? req.body.sizes
+        : [];
+    }
+
+    // Update Colours
+    if (req.body.colours !== undefined) {
+      product.colours = Array.isArray(req.body.colours)
+        ? req.body.colours
+        : [];
+    }
+
+    // Update Price
     if (req.body.price !== undefined) {
       const newPrice = Number(req.body.price);
 
@@ -162,6 +184,7 @@ export const updateProduct = async (req, res) => {
       product.price = newPrice;
     }
 
+    // Update Offer Price
     if (req.body.offerPrice !== undefined) {
       const newOfferPrice =
         req.body.offerPrice === "" || req.body.offerPrice === null

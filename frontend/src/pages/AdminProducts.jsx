@@ -30,6 +30,26 @@ const menSubcategories = [
   "Footwear",
 ];
 
+// Available Sizes
+const availableSizes = ["XS", "S", "M", "L", "XL", "XXL"];
+
+// Available Colours
+const availableColours = [
+  { name: "Black", hex: "#292D22" },
+  { name: "Cream", hex: "#F2E8D5" },
+  { name: "Olive", hex: "#68734A" },
+  { name: "Pink", hex: "#B9A1A1" },
+  { name: "White", hex: "#FFFFFF" },
+];
+// Fashion Subcategories That Need Sizes and Colours
+const fashionSubcategories = [
+  "Dresses",
+  "Tops",
+  "Bottoms",
+  "Shirts",
+  "T-Shirts",
+];
+
 // Initial Form Data
 const initialFormData = {
   name: "",
@@ -40,6 +60,8 @@ const initialFormData = {
   subcategory: "",
   image: "",
   stock: "",
+  sizes: [],
+  colours: [],
   isNewArrival: false,
   isBestSeller: false,
 };
@@ -66,6 +88,11 @@ function AdminProducts() {
     "Women's Fashion",
     "Men's Fashion",
   ];
+
+  // Check Whether Product Needs Size and Colour
+  const needsSizeAndColour =
+    ["Women's Fashion", "Men's Fashion"].includes(formData.category) &&
+    fashionSubcategories.includes(formData.subcategory);
 
   // Filter Products
   const filteredProducts = products.filter((product) => {
@@ -112,7 +139,41 @@ function AdminProducts() {
     setFormData((previousData) => ({
       ...previousData,
       [name]: type === "checkbox" ? checked : value,
-      ...(name === "category" ? { subcategory: "" } : {}),
+
+      ...(name === "category"
+        ? {
+            subcategory: "",
+            sizes: [],
+            colours: [],
+          }
+        : {}),
+
+      ...(name === "subcategory"
+        ? {
+            sizes: [],
+            colours: [],
+          }
+        : {}),
+    }));
+  };
+
+  // Handle Size Selection
+  const handleSizeChange = (size) => {
+    setFormData((previousData) => ({
+      ...previousData,
+      sizes: previousData.sizes.includes(size)
+        ? previousData.sizes.filter((item) => item !== size)
+        : [...previousData.sizes, size],
+    }));
+  };
+
+  // Handle Colour Selection
+  const handleColourChange = (colour) => {
+    setFormData((previousData) => ({
+      ...previousData,
+      colours: previousData.colours.includes(colour)
+        ? previousData.colours.filter((item) => item !== colour)
+        : [...previousData.colours, colour],
     }));
   };
 
@@ -134,6 +195,22 @@ function AdminProducts() {
       !formData.subcategory
     ) {
       setError("Please select a product subcategory.");
+      return;
+    }
+
+    if (
+      needsSizeAndColour &&
+      formData.sizes.length === 0
+    ) {
+      setError("Please select at least one available size.");
+      return;
+    }
+
+    if (
+      needsSizeAndColour &&
+      formData.colours.length === 0
+    ) {
+      setError("Please select at least one available colour.");
       return;
     }
 
@@ -180,8 +257,11 @@ function AdminProducts() {
         price: originalPrice,
         offerPrice: discountPrice,
         stock: Number(formData.stock),
+        sizes: needsSizeAndColour ? formData.sizes : [],
+        colours: needsSizeAndColour ? formData.colours : [],
         isNewArrival: Boolean(formData.isNewArrival),
         isBestSeller: Boolean(formData.isBestSeller),
+
         ...(!categoriesWithSubcategories.includes(formData.category)
           ? { subcategory: "" }
           : {}),
@@ -239,6 +319,8 @@ function AdminProducts() {
       subcategory: product.subcategory || "",
       image: product.image || "",
       stock: product.stock ?? "",
+      sizes: Array.isArray(product.sizes) ? product.sizes : [],
+      colours: Array.isArray(product.colours) ? product.colours : [],
       isNewArrival: Boolean(product.isNewArrival),
       isBestSeller: Boolean(product.isBestSeller),
     });
@@ -468,29 +550,12 @@ function AdminProducts() {
               onChange={handleChange}
               required
             >
-              <option value="Home Decor">
-                Home & Living
-              </option>
-
-              <option value="Bags & Accessories">
-                Bags & Accessories
-              </option>
-
-              <option value="Tech & Gadgets">
-                Tech & Gadgets
-              </option>
-
-              <option value="Lifestyle">
-                Lifestyle
-              </option>
-
-              <option value="Women's Fashion">
-                Women's Fashion
-              </option>
-
-              <option value="Men's Fashion">
-                Men's Fashion
-              </option>
+              <option value="Home Decor">Home & Living</option>
+              <option value="Bags & Accessories">Bags & Accessories</option>
+              <option value="Tech & Gadgets">Tech & Gadgets</option>
+              <option value="Lifestyle">Lifestyle</option>
+              <option value="Women's Fashion">Women's Fashion</option>
+              <option value="Men's Fashion">Men's Fashion</option>
             </select>
           </div>
 
@@ -505,15 +570,10 @@ function AdminProducts() {
                 onChange={handleChange}
                 required
               >
-                <option value="">
-                  Select Subcategory
-                </option>
+                <option value="">Select Subcategory</option>
 
                 {lifestyleSubcategories.map((subcategory) => (
-                  <option
-                    key={subcategory}
-                    value={subcategory}
-                  >
+                  <option key={subcategory} value={subcategory}>
                     {subcategory}
                   </option>
                 ))}
@@ -532,15 +592,10 @@ function AdminProducts() {
                 onChange={handleChange}
                 required
               >
-                <option value="">
-                  Select Subcategory
-                </option>
+                <option value="">Select Subcategory</option>
 
                 {womenSubcategories.map((subcategory) => (
-                  <option
-                    key={subcategory}
-                    value={subcategory}
-                  >
+                  <option key={subcategory} value={subcategory}>
                     {subcategory}
                   </option>
                 ))}
@@ -559,19 +614,77 @@ function AdminProducts() {
                 onChange={handleChange}
                 required
               >
-                <option value="">
-                  Select Subcategory
-                </option>
+                <option value="">Select Subcategory</option>
 
                 {menSubcategories.map((subcategory) => (
-                  <option
-                    key={subcategory}
-                    value={subcategory}
-                  >
+                  <option key={subcategory} value={subcategory}>
                     {subcategory}
                   </option>
                 ))}
               </select>
+            </div>
+          )}
+
+          {/* Size and Colour Selection */}
+          {needsSizeAndColour && (
+            <div className="admin-fashion-options">
+
+              {/* Available Sizes */}
+              <div className="admin-form-group">
+                <label>Available Sizes</label>
+
+                <div className="admin-fashion-checkboxes">
+                  {availableSizes.map((size) => (
+                    <label
+                      key={size}
+                      className="admin-fashion-option"
+                    >
+                      <input
+                        type="checkbox"
+                        checked={formData.sizes.includes(size)}
+                        onChange={() => handleSizeChange(size)}
+                      />
+
+                      <span>{size}</span>
+                    </label>
+                  ))}
+                </div>
+              </div>
+
+              {/* Available Colours */}
+              {/* Available Colours */}
+<div className="admin-form-group">
+  <label>Available Colours</label>
+
+  <div className="admin-colour-options">
+    {availableColours.map((colour) => (
+      <label
+        key={colour.name}
+        className="admin-colour-option"
+      >
+        <input
+          type="checkbox"
+          checked={formData.colours.includes(colour.name)}
+          onChange={() => handleColourChange(colour.name)}
+        />
+
+        <span
+          className={`admin-colour-circle ${
+            formData.colours.includes(colour.name)
+              ? "selected"
+              : ""
+          }`}
+          style={{ backgroundColor: colour.hex }}
+        />
+
+        <span className="admin-colour-name">
+          {colour.name}
+        </span>
+      </label>
+    ))}
+  </div>
+</div>
+
             </div>
           )}
 
@@ -622,25 +735,18 @@ function AdminProducts() {
 
           {/* Success Message */}
           {message && (
-            <p className="admin-success">
-              {message}
-            </p>
+            <p className="admin-success">{message}</p>
           )}
 
           {/* Error Message */}
           {error && (
-            <p className="admin-error">
-              {error}
-            </p>
+            <p className="admin-error">{error}</p>
           )}
 
           {/* Form Buttons */}
           <div className="admin-product-buttons">
 
-            <button
-              type="submit"
-              disabled={loading}
-            >
+            <button type="submit" disabled={loading}>
               {loading
                 ? "Saving..."
                 : editingId
@@ -669,9 +775,7 @@ function AdminProducts() {
 
             <h2>Manage Products</h2>
 
-            <p>
-              View and manage your store products.
-            </p>
+            <p>View and manage your store products.</p>
           </div>
 
           {/* Search and Category Filter */}
@@ -689,23 +793,15 @@ function AdminProducts() {
             <div className="admin-category-filter">
               <select
                 value={selectedCategory}
-                onChange={(e) =>
-                  setSelectedCategory(e.target.value)
-                }
+                onChange={(e) => setSelectedCategory(e.target.value)}
               >
                 <option value="All">All Categories</option>
                 <option value="Home Decor">Home & Living</option>
-                <option value="Bags & Accessories">
-                  Bags & Accessories
-                </option>
+                <option value="Bags & Accessories">Bags & Accessories</option>
                 <option value="Tech & Gadgets">Tech & Gadgets</option>
                 <option value="Lifestyle">Lifestyle</option>
-                <option value="Women's Fashion">
-                  Women's Fashion
-                </option>
-                <option value="Men's Fashion">
-                  Men's Fashion
-                </option>
+                <option value="Women's Fashion">Women's Fashion</option>
+                <option value="Men's Fashion">Men's Fashion</option>
               </select>
             </div>
 
@@ -765,43 +861,39 @@ function AdminProducts() {
                   >
 
                     {/* Product Image */}
-                   
-<div className="admin-product-image-wrapper">
+                    <div className="admin-product-image-wrapper">
 
-  <img
-    src={product.image || "/placeholder.png"}
-    alt={product.name}
-    className="admin-manage-image"
-    onError={(e) => {
-      e.currentTarget.onerror = null;
-      e.currentTarget.src = "/placeholder.png";
-    }}
-  />
+                      <img
+                        src={product.image || "/placeholder.png"}
+                        alt={product.name}
+                        className="admin-manage-image"
+                        onError={(e) => {
+                          e.currentTarget.onerror = null;
+                          e.currentTarget.src = "/placeholder.png";
+                        }}
+                      />
 
-  <div className="admin-product-badges">
+<div className="admin-product-badges">
 
-    {discount > 0 && (
-      <span className="admin-offer-badge">
-        {discount}% OFF
-      </span>
-    )}
+  {discount > 0 && (
+    <span className="admin-offer-badge">
+      {discount}% OFF
+    </span>
+  )}
 
-    {product.isNewArrival && (
-      <span className="admin-new-badge">
-        NEW ARRIVAL
-      </span>
-    )}
-
-    {product.isBestSeller && (
-      <span className="admin-bestseller-badge">
-        BEST SELLER
-      </span>
-    )}
-
-  </div>
+  {product.isNewArrival ? (
+    <span className="admin-new-badge">
+      NEW ARRIVAL
+    </span>
+  ) : product.isBestSeller ? (
+    <span className="admin-bestseller-badge">
+      BEST SELLER
+    </span>
+  ) : null}
 
 </div>
 
+                    </div>
 
                     {/* Product Information */}
                     <div className="admin-manage-info">
@@ -847,6 +939,21 @@ function AdminProducts() {
                         )}
 
                       </div>
+
+                      {/* Available Sizes and Colours */}
+                      {product.sizes?.length > 0 && (
+                        <p className="admin-product-variants">
+                          <strong>Sizes:</strong>{" "}
+                          {product.sizes.join(", ")}
+                        </p>
+                      )}
+
+                      {product.colours?.length > 0 && (
+                        <p className="admin-product-variants">
+                          <strong>Colours:</strong>{" "}
+                          {product.colours.join(", ")}
+                        </p>
+                      )}
 
                       {/* Customer Rating */}
                       <div className="admin-product-rating">

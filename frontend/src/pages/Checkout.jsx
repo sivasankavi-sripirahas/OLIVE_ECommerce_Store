@@ -22,13 +22,27 @@ function Checkout() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  // Free Delivery
   const subtotal = Number(cartTotal) || 0;
   const deliveryFee = 0;
   const totalAmount = subtotal + deliveryFee;
 
   const formatPrice = (price) =>
-    Number(price).toLocaleString("en-LK");
+    Number(price || 0).toLocaleString("en-LK");
+
+  // Get the actual selling price
+  const getProductPrice = (item) => {
+    const originalPrice = Number(item.price) || 0;
+    const offerPrice = Number(item.offerPrice);
+
+    return offerPrice > 0 && offerPrice < originalPrice
+      ? offerPrice
+      : originalPrice;
+  };
+
+  // Get unique cart item ID
+  const getCartItemId = (item) =>
+    item.cartItemId ||
+    `${item._id}_${item.selectedSize || "no-size"}_${item.selectedColour || "no-colour"}`;
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -60,6 +74,8 @@ function Checkout() {
         orderItems: cartItems.map((item) => ({
           product: item._id,
           quantity: item.quantity,
+          size: item.selectedSize || "",
+          colour: item.selectedColour || "",
         })),
 
         shippingAddress: {
@@ -207,23 +223,42 @@ function Checkout() {
 
             {/* Products */}
             <div className="checkout-items">
-              {cartItems.map((item) => (
-                <div
-                  className="checkout-item"
-                  key={item._id}
-                >
-                  <span>
-                    {item.name} × {item.quantity}
-                  </span>
+              {cartItems.map((item) => {
+                const itemId = getCartItemId(item);
+                const sellingPrice = getProductPrice(item);
 
-                  <strong>
-                    Rs.{" "}
-                    {formatPrice(
-                      Number(item.price) * item.quantity
-                    )}
-                  </strong>
-                </div>
-              ))}
+                return (
+                  <div
+                    className="checkout-item"
+                    key={itemId}
+                  >
+                    <div className="checkout-item-details">
+                      <span>
+                        {item.name} × {item.quantity}
+                      </span>
+
+                      {item.selectedSize && (
+                        <p className="checkout-item-variant">
+                          Size: {item.selectedSize}
+                        </p>
+                      )}
+
+                      {item.selectedColour && (
+                        <p className="checkout-item-variant">
+                          Colour: {item.selectedColour}
+                        </p>
+                      )}
+                    </div>
+
+                    <strong>
+                      Rs.{" "}
+                      {formatPrice(
+                        sellingPrice * item.quantity
+                      )}
+                    </strong>
+                  </div>
+                );
+              })}
             </div>
 
             {/* Price Breakdown */}
@@ -251,7 +286,7 @@ function Checkout() {
               </strong>
             </div>
 
-            {/* Free Delivery Message */}
+            {/* Delivery Message */}
             <div className="checkout-free-delivery">
               <Truck size={21} />
               <span>Delivery within 2 - 3 Working Days</span>

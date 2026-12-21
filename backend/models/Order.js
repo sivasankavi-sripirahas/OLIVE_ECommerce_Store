@@ -37,6 +37,18 @@ const orderSchema = new mongoose.Schema(
           type: String,
           default: "",
         },
+
+        // Selected Size
+        size: {
+          type: String,
+          default: "",
+        },
+
+        // Selected Colour
+        colour: {
+          type: String,
+          default: "",
+        },
       },
     ],
 

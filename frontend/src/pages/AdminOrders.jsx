@@ -15,7 +15,7 @@ function AdminOrders() {
   const fetchOrders = async () => {
     try {
       const response = await API.get("/orders");
-      setOrders(response.data.orders);
+      setOrders(response.data.orders || []);
     } catch (error) {
       setError(
         error.response?.data?.message ||
@@ -51,10 +51,14 @@ function AdminOrders() {
     }
   };
 
+  const formatPrice = (price) =>
+    Number(price || 0).toLocaleString("en-LK");
+
   return (
     <main className="admin-orders-page">
       <div className="admin-orders-container">
 
+        {/* Page Heading */}
         <div className="admin-orders-heading">
           <span>OLIVÉ ADMIN</span>
           <h1>Manage Orders</h1>
@@ -125,7 +129,7 @@ function AdminOrders() {
                   {order.orderItems.map((item, index) => (
                     <div
                       className="admin-order-product"
-                      key={index}
+                      key={`${item.product?._id || item.product || item.name}-${index}`}
                     >
 
                       <div className="admin-order-product-info">
@@ -147,9 +151,21 @@ function AdminOrders() {
                             Quantity: {item.quantity}
                           </span>
 
+                          {item.size && (
+                            <span className="admin-order-variant">
+                              Size: {item.size}
+                            </span>
+                          )}
+
+                          {item.colour && (
+                            <span className="admin-order-variant">
+                              Colour: {item.colour}
+                            </span>
+                          )}
+
                           <span>
                             Unit Price: Rs.{" "}
-                            {Number(item.price).toLocaleString("en-LK")}
+                            {formatPrice(item.price)}
                           </span>
                         </div>
 
@@ -157,9 +173,9 @@ function AdminOrders() {
 
                       <strong className="admin-order-product-total">
                         Rs.{" "}
-                        {(
-                          item.price * item.quantity
-                        ).toLocaleString("en-LK")}
+                        {formatPrice(
+                          Number(item.price) * Number(item.quantity)
+                        )}
                       </strong>
 
                     </div>
@@ -174,7 +190,7 @@ function AdminOrders() {
 
                   <strong>
                     Total: Rs.{" "}
-                    {Number(order.totalAmount).toLocaleString("en-LK")}
+                    {formatPrice(order.totalAmount)}
                   </strong>
                 </div>
 

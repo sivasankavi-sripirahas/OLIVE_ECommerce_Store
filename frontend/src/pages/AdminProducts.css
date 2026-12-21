@@ -1017,3 +1017,145 @@
     font-size: 8px;
   }
 }
+
+/* FASHION SIZE AND COLOUR OPTIONS */
+
+.admin-fashion-options {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  margin: 10px 0 20px;
+}
+
+.admin-fashion-checkboxes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.admin-fashion-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 13px;
+  border: 1px solid #D8D5C8;
+  border-radius: 5px;
+  background: #FFFFFF;
+  color: #292D22;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.admin-fashion-option:hover {
+  border-color: #68734A;
+  background: #F7F5EC;
+}
+
+.admin-fashion-option input {
+  accent-color: #68734A;
+  cursor: pointer;
+}
+
+.admin-product-variants {
+  margin: 10px 0;
+  color: #68734A;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.admin-product-variants strong {
+  color: #292D22;
+}
+
+/* AVAILABLE COLOUR SWATCHES */
+
+.admin-colour-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.admin-colour-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+}
+
+.admin-colour-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.admin-colour-circle {
+  width: 37px;
+  height: 37px;
+  border: 1px solid #C9C9C9;
+  border-radius: 50%;
+  display: block;
+  transition: 0.2s ease;
+}
+
+.admin-colour-circle.selected {
+  outline: 2px solid #68734A;
+  outline-offset: 3px;
+}
+
+.admin-colour-name {
+  font-size: 13px;
+  color: #292D22;
+}
+
+.admin-colour-option:hover .admin-colour-circle {
+  transform: scale(1.08);
+}
+
+/* Product Badges Alignment */
+
+.admin-product-badges {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  z-index: 2;
+}
+
+.admin-product-badges .admin-offer-badge,
+.admin-product-badges .admin-new-badge,
+.admin-product-badges .admin-bestseller-badge {
+  position: static;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 29px;
+  padding: 0 9px;
+  white-space: nowrap;
+}
+
+.admin-product-badges .admin-new-badge {
+  margin-left: auto;
+}
+
+@media (max-width: 520px) {
+  .admin-product-badges {
+    top: 9px;
+    left: 9px;
+    right: 9px;
+  }
+
+  .admin-product-badges .admin-offer-badge,
+  .admin-product-badges .admin-new-badge,
+  .admin-product-badges .admin-bestseller-badge {
+    min-height: 25px;
+    padding: 0 7px;
+    font-size: 8px;
+  }
+}

@@ -255,3 +255,11 @@
     font-size: 12px;
   }
 }
+
+/* ORDER PRODUCT VARIANTS */
+
+.admin-order-variant {
+  color: #68734A;
+  font-size: 13px;
+  font-weight: 500;
+}

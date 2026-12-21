@@ -7,7 +7,7 @@ export const createOrder = async (req, res) => {
   try {
     const { orderItems, shippingAddress, paymentMethod } = req.body;
 
-    if (!orderItems || orderItems.length === 0) {
+    if (!Array.isArray(orderItems) || orderItems.length === 0) {
       return res.status(400).json({
         success: false,
         message: "No order items provided",
@@ -30,6 +30,7 @@ export const createOrder = async (req, res) => {
     let totalAmount = 0;
     const validatedItems = [];
 
+    // Validate each order item
     for (const item of orderItems) {
       const product = await Product.findById(item.product);
 
@@ -56,24 +57,60 @@ export const createOrder = async (req, res) => {
         });
       }
 
+      // Selected Size and Colour
+      const size = item.size || "";
+      const colour = item.colour || "";
+
+      // Validate selected size
+      if (product.sizes?.length > 0) {
+        if (!size || !product.sizes.includes(size)) {
+          return res.status(400).json({
+            success: false,
+            message: `Please select a valid size for ${product.name}`,
+          });
+        }
+      }
+
+      // Validate selected colour
+      if (product.colours?.length > 0) {
+        if (!colour || !product.colours.includes(colour)) {
+          return res.status(400).json({
+            success: false,
+            message: `Please select a valid colour for ${product.name}`,
+          });
+        }
+      }
+
+      // Apply Offer Price when available
+      const originalPrice = Number(product.price);
+      const offerPrice = Number(product.offerPrice);
+
+      const finalPrice =
+        offerPrice > 0 && offerPrice < originalPrice
+          ? offerPrice
+          : originalPrice;
+
       validatedItems.push({
         product: product._id,
         name: product.name,
         quantity,
-        price: product.price,
+        price: finalPrice,
         image: product.image,
+        size,
+        colour,
       });
 
-      totalAmount += product.price * quantity;
+      totalAmount += finalPrice * quantity;
     }
 
-    // Reduce stock
+    // Reduce Product Stock
     for (const item of validatedItems) {
       await Product.findByIdAndUpdate(item.product, {
         $inc: { stock: -item.quantity },
       });
     }
 
+    // Create Order
     const order = await Order.create({
       user: req.user._id,
       orderItems: validatedItems,

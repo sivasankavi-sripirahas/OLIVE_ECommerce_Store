@@ -63,7 +63,11 @@ const productSchema = new mongoose.Schema(
       min: 0,
       validate: {
         validator: function (value) {
-          return value === null || value === undefined || value < this.price;
+          return (
+            value === null ||
+            value === undefined ||
+            value < this.price
+          );
         },
         message: "Offer price must be lower than original price",
       },
@@ -92,6 +96,18 @@ const productSchema = new mongoose.Schema(
       required: true,
       default: 0,
       min: 0,
+    },
+
+    // Available Sizes
+    sizes: {
+      type: [String],
+      default: [],
+    },
+
+    // Available Colours
+    colours: {
+      type: [String],
+      default: [],
     },
 
     // New Arrival Badge
