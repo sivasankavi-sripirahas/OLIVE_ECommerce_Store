@@ -146,8 +146,9 @@ Create a `.env` file inside the `backend` folder and configure the following env
 
 ```env
 PORT=5000
-MONGO_URI=mongodb+srv://ssankavi07_db_user:5HbXZMDmyDRyhC6@cluster0.pn5uvpm.mongodb.net/ecommerce_store?retryWrites=true&w=majority
-JWT_SECRET=1e99d89150fe98bfac3d73d0d4c3efe3200dbcb6aa7a62a93b2be5d0a0ebfbb3
+PORT=5000
+MONGO_URI=your_mongodb_atlas_connection_string
+JWT_SECRET=your_private_jwt_secret
 ```
 
 Start the backend using the appropriate script defined in `backend/package.json`.
