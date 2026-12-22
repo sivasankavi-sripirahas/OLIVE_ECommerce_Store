@@ -6,6 +6,7 @@ import {
   UserRound,
   Menu,
   X,
+  Leaf,
 } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { useCart } from "../context/CartContext";
@@ -43,10 +44,53 @@ function Navbar() {
       <div className="navbar-container">
 
         {/* Brand Logo */}
-        <Link to="/" className="navbar-logo" onClick={closeMenu}>
-          <span>OLIVÉ</span>
-          <small>LIVE BEAUTIFULLY.</small>
-        </Link>
+        {/* OLIVÉ Brand Logo */}
+{/* OLIVÉ Brand Logo */}
+<Link
+  to="/"
+  className="navbar-logo"
+  onClick={closeMenu}
+>
+  {/* Same Leaf SVG as Login page */}
+  <svg
+    className="auth-logo-icon navbar-logo-icon"
+    viewBox="0 0 48 42"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    aria-hidden="true"
+  >
+    <path
+      d="M24 37C24 23 15 12 5 8C5 23 12 33 24 37Z"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinejoin="round"
+    />
+    <path
+      d="M24 37C24 23 33 12 43 8C43 23 36 33 24 37Z"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinejoin="round"
+    />
+    <path
+      d="M24 36V7C24 7 17 13 17 20"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+    />
+    <path
+      d="M24 36V7C24 7 31 13 31 20"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+    />
+  </svg>
+
+  <span className="navbar-brand-name">OLIVÉ</span>
+
+  <small className="navbar-tagline">
+    LIVE BEAUTIFULLY.
+  </small>
+</Link>
 
         {/* Desktop Navigation */}
         <nav className="navbar-links">

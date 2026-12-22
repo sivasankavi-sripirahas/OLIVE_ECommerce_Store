@@ -490,3 +490,8 @@
     height: 180px;
   }
 }
+/* Hide Product Buttons in Featured Products Only */
+
+.home-featured-grid .product-card-actions {
+  display: none !important;
+}

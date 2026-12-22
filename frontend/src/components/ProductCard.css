@@ -144,8 +144,8 @@
 
 .product-offer-price {
   color: #A44E43;
-  font-size: 16px;
-  font-weight: 600;
+  font-size: 18px;
+  font-weight: 700;
 }
 
 .product-normal-price {
@@ -273,7 +273,9 @@
   cursor: not-allowed;
 }
 
-/* Responsive - Tablet */
+/* =================================
+   TABLET RESPONSIVE
+================================= */
 
 @media (max-width: 900px) {
   .product-card-image {
@@ -285,7 +287,9 @@
   }
 }
 
-/* Responsive - Mobile */
+/* =================================
+   MOBILE RESPONSIVE
+================================= */
 
 @media (max-width: 650px) {
   .product-card-image {
@@ -295,8 +299,6 @@
   .product-card-info {
     padding: 12px;
   }
-
-  /* Badge Alignment */
 
   .product-card-badges {
     top: 12px;
@@ -386,5 +388,36 @@
   .product-add-cart-button {
     font-size: 9px;
     padding: 9px 3px;
+  }
+}
+
+/* =================================
+   FEATURED PRODUCTS ONLY
+================================= */
+
+/* Hide Customer Ratings and Reviews */
+
+.home-featured-grid .product-card .product-card-rating {
+  display: none !important;
+}
+
+/* Hide Stock Count and Stock Status */
+
+.home-featured-grid .product-card .product-card-stock {
+  display: none !important;
+}
+
+/* Featured Offer Price - Desktop */
+
+.home-featured-grid .product-card .product-card-prices .product-offer-price {
+  font-size: 18px !important;
+  font-weight: 700;
+}
+
+/* Featured Offer Price - Mobile */
+
+@media (max-width: 650px) {
+  .home-featured-grid .product-card .product-card-prices .product-offer-price {
+    font-size: 16px !important;
   }
 }

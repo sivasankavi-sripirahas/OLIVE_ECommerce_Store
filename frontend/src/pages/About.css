@@ -1,34 +1,65 @@
 
+/* ========================================
+   OLIVÉ - ABOUT PAGE
+   Premium Botanical Luxury Theme
+======================================== */
+
 .about-page {
   background: #F7F5EC;
   color: #292D22;
   font-family: "DM Sans", sans-serif;
+  overflow: hidden;
 }
 
-/* Hero Section */
+/* ========================================
+   HERO SECTION
+======================================== */
+
 .about-hero {
-  min-height: 420px;
+  min-height: 450px;
   padding: 100px 20px;
-  background: #E8E5D8;
+
+  background:
+    radial-gradient(
+      ellipse at 5% 15%,
+      rgba(104, 115, 74, 0.17),
+      transparent 35%
+    ),
+    radial-gradient(
+      ellipse at 95% 85%,
+      rgba(135, 145, 107, 0.20),
+      transparent 40%
+    ),
+    linear-gradient(
+      135deg,
+      #F1EFE3,
+      #E8E5D8,
+      #F7F5EC
+    );
+
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
+
+  position: relative;
 }
 
 .about-hero span,
 .about-label {
   color: #68734A;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 3px;
 }
 
 .about-hero h1 {
   font-family: "Playfair Display", serif;
-  font-size: clamp(42px, 6vw, 68px);
-  line-height: 1.15;
+  font-size: clamp(36px, 4.5vw, 54px);
+  line-height: 1.2;
+  font-weight: 500;
+
   margin: 22px 0;
   color: #4F5A35;
 }
@@ -36,19 +67,52 @@
 .about-hero p {
   max-width: 560px;
   color: #777968;
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.9;
+  margin-bottom: 28px;
 }
 
-/* Story Section */
+/* SHOP BUTTON */
+
+.about-shop-button {
+  display: inline-block;
+  padding: 14px 32px;
+
+  background: #68734A;
+  color: #FFFFFF;
+
+  border: 1px solid #68734A;
+  border-radius: 30px;
+
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.about-shop-button:hover {
+  background: #4F5A35;
+  border-color: #4F5A35;
+  transform: translateY(-3px);
+
+  box-shadow: 0 8px 20px rgba(79, 90, 53, 0.18);
+}
+
+/* ========================================
+   STORY SECTION
+======================================== */
+
 .about-story {
   max-width: 1150px;
   margin: auto;
-  padding: 100px 30px;
+  padding: 110px 30px;
+
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: center;
-  gap: 70px;
+  gap: 75px;
 }
 
 .about-story-content h2,
@@ -56,6 +120,8 @@
   font-family: "Playfair Display", serif;
   font-size: 38px;
   line-height: 1.3;
+  font-weight: 500;
+
   color: #4F5A35;
   margin: 20px 0;
 }
@@ -64,105 +130,242 @@
   color: #777968;
   font-size: 14px;
   line-height: 2;
-  margin-bottom: 15px;
+  margin-bottom: 16px;
+}
+
+/* STORY IMAGE */
+
+.about-story-image {
+  position: relative;
 }
 
 .about-story-image img {
+  display: block;
   width: 100%;
-  height: 390px;
+  height: 410px;
   object-fit: cover;
-  border-radius: 5px;
+
+  border-radius: 12px;
+
+  box-shadow:
+    0 15px 35px rgba(41, 45, 34, 0.10);
 }
 
-/* Values Section */
+/* TEXT LINK */
+
+.about-text-link {
+  display: inline-block;
+  margin-top: 15px;
+
+  color: #68734A;
+  font-size: 13px;
+  font-weight: 700;
+
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.about-text-link:hover {
+  color: #292D22;
+  transform: translateX(4px);
+}
+
+/* ========================================
+   VALUES SECTION
+======================================== */
+
 .about-values {
-  padding: 85px 30px 100px;
-  background: #E8E5D8;
+  padding: 95px 30px 110px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #EAE8DC,
+      #F0EEE3,
+      #E8E5D8
+    );
+
   text-align: center;
 }
+
+.about-section-heading h2 {
+  margin: 18px 0 12px;
+}
+
+.about-section-heading > p {
+  color: #777968;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* VALUE CARDS */
 
 .about-values-grid {
   max-width: 1100px;
   margin: 55px auto 0;
+
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 25px;
+  gap: 28px;
 }
 
 .about-value-card {
-  background: #F7F5EC;
-  padding: 45px 25px;
-  border-radius: 5px;
-  transition: transform 0.3s ease;
+  background: rgba(255, 255, 255, 0.72);
+
+  padding: 45px 28px;
+  border: 1px solid rgba(104, 115, 74, 0.10);
+  border-radius: 12px;
+
+  box-shadow:
+    0 8px 25px rgba(41, 45, 34, 0.04);
+
+  transition: all 0.35s ease;
 }
 
 .about-value-card:hover {
-  transform: translateY(-7px);
+  transform: translateY(-8px);
+
+  box-shadow:
+    0 15px 30px rgba(41, 45, 34, 0.09);
 }
 
 .about-value-card svg {
   color: #68734A;
-  margin-bottom: 20px;
+  margin-bottom: 22px;
+  stroke-width: 1.5;
 }
 
 .about-value-card h3 {
   font-family: "Playfair Display", serif;
   color: #4F5A35;
-  font-size: 21px;
-  margin-bottom: 12px;
+
+  font-size: 22px;
+  font-weight: 500;
+
+  margin-bottom: 13px;
 }
 
 .about-value-card p {
   color: #777968;
   font-size: 13px;
-  line-height: 1.8;
+  line-height: 1.9;
 }
 
-/* Quote Section */
+/* ========================================
+   CLOSING / QUOTE SECTION
+======================================== */
+
 .about-quote {
-  padding: 80px 20px;
+  padding: 90px 20px;
   text-align: center;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(135, 145, 107, 0.13),
+      transparent 65%
+    ),
+    #F7F5EC;
 }
 
 .about-quote h2 {
   font-family: "Playfair Display", serif;
   color: #4F5A35;
-  font-size: 32px;
+
+  font-size: clamp(27px, 4vw, 36px);
+  font-weight: 500;
 }
 
 .about-quote p {
   color: #777968;
   font-size: 14px;
-  margin-top: 15px;
+  margin: 16px 0 28px;
 }
 
-/* Responsive */
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 900px) {
+  .about-story {
+    gap: 40px;
+    padding: 85px 25px;
+  }
+
+  .about-values-grid {
+    gap: 18px;
+  }
+
+  .about-value-card {
+    padding: 35px 20px;
+  }
+}
+
 @media (max-width: 768px) {
+  .about-hero {
+    min-height: 370px;
+    padding: 75px 20px;
+  }
+
   .about-story {
     grid-template-columns: 1fr;
     gap: 35px;
-    padding: 65px 22px;
+    padding: 70px 22px;
   }
 
   .about-story-image img {
-    height: 280px;
+    height: 320px;
+  }
+
+  .about-values {
+    padding: 75px 22px;
   }
 
   .about-values-grid {
     grid-template-columns: 1fr;
+    max-width: 450px;
+    margin-top: 40px;
   }
 
   .about-story-content h2,
   .about-section-heading h2 {
-    font-size: 30px;
+    font-size: 31px;
   }
 
-  .about-hero {
-    min-height: 350px;
+  .about-quote {
     padding: 70px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .about-hero {
+    min-height: 340px;
+    padding: 65px 18px;
+  }
+
+  .about-hero h1 {
+    font-size: 30px;
+    line-height: 1.3;
+  }
+
+  .about-hero p {
+    font-size: 13px;
+  }
+
+  .about-story-image img {
+    height: 260px;
+  }
+
+  .about-story-content h2,
+  .about-section-heading h2 {
+    font-size: 28px;
+  }
+
+  .about-value-card {
+    padding: 35px 22px;
   }
 
   .about-quote h2 {
-    font-size: 25px;
+    font-size: 26px;
   }
 }
