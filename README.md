@@ -1,22 +1,22 @@
 # OLIVÉ – E-Commerce Store
 
-\<h3 align="center">LIVE BEAUTIFULLY.\</h3>
+<h3 align="center">LIVE BEAUTIFULLY.</h3>
 
-\<p align="center">
-&#x20; A modern, elegant and responsive full-stack e-commerce web application.
-\</p>
+<p align="center">
+  A modern, elegant and responsive full-stack e-commerce web application.
+</p>
 
-\<p align="center">
-&#x20; \<img src="./frontend/src/assets/hero.png" alt="OLIVÉ E-Commerce Store" width="100%">
-\</p>
+<p align="center">
+  <img src="./frontend/src/assets/hero.png" alt="OLIVÉ E-Commerce Store" width="100%">
+</p>
 
-\<p align="center">
-&#x20; \<img src="[https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB](https://img.shields.io/badge/React-20232A?style=for-the-badge\&logo=react\&logoColor=61DAFB)" alt="React">
-&#x20; \<img src="[https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=node.js&logoColor=white](https://img.shields.io/badge/Node.js-339933?style=for-the-badge\&logo=node.js\&logoColor=white)" alt="Node.js">
-&#x20; \<img src="[https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white](https://img.shields.io/badge/Express.js-000000?style=for-the-badge\&logo=express\&logoColor=white)" alt="Express">
-&#x20; \<img src="[https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge\&logo=mongodb\&logoColor=white)" alt="MongoDB">
-&#x20; \<img src="[https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge\&logo=javascript\&logoColor=black)" alt="JavaScript">
-\</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React">
+  <img src="https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=node.js&logoColor=white" alt="Node.js">
+  <img src="https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white" alt="Express">
+  <img src="https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white" alt="MongoDB">
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript">
+</p>
 
 ---
 
@@ -60,17 +60,17 @@ Designed with a minimal olive-green and warm-cream colour palette, OLIVÉ delive
 
 ## 🛠️ Technologies Used
 
-| Category          | Technologies                          |
-| ----------------- | ------------------------------------- |
-| Frontend          | React.js, Vite, JavaScript            |
-| Styling           | CSS3                                  |
-| Routing           | React Router DOM                      |
-| HTTP Client       | Axios                                 |
-| Icons             | Lucide React                          |
-| Backend           | Node.js, Express.js                   |
-| Database          | MongoDB Atlas                         |
-| ODM               | Mongoose                              |
-| Authentication    | JSON Web Token (JWT)                  |
+| Category | Technologies |
+|---|---|
+| Frontend | React.js, Vite, JavaScript |
+| Styling | CSS3 |
+| Routing | React Router DOM |
+| HTTP Client | Axios |
+| Icons | Lucide React |
+| Backend | Node.js, Express.js |
+| Database | MongoDB Atlas |
+| ODM | Mongoose |
+| Authentication | JSON Web Token (JWT) |
 | Development Tools | VS Code, Git, GitHub, MongoDB Compass |
 
 ## 🎨 UI & Design
@@ -146,12 +146,17 @@ Create a `.env` file inside the `backend` folder and configure the following env
 
 ```env
 PORT=5000
-PORT=5000
 MONGO_URI=your_mongodb_atlas_connection_string
 JWT_SECRET=your_private_jwt_secret
 ```
 
-Start the backend using the appropriate script defined in `backend/package.json`.
+Replace the placeholder values with your own private configuration.
+
+Start the backend:
+
+```bash
+npm start
+```
 
 ### 3. Frontend Setup
 
@@ -179,6 +184,8 @@ Make sure the backend server and MongoDB connection are running before testing t
 - Environment variables for sensitive configuration
 - Password handling through the authentication system
 
+**Security Note:** Never commit `.env` files, database credentials, JWT secrets or other sensitive information to GitHub.
+
 ## 📱 Responsive Design
 
 OLIVÉ is designed to provide a consistent shopping experience on:
@@ -197,4 +204,8 @@ GitHub: [@sivasankavi-sripirahas](https://github.com/sivasankavi-sripirahas)
 
 ---
 
-\<p align="center">   \<strong>OLIVÉ – LIVE BEAUTIFULLY.\</strong>   \<br>   An elegant shopping experience for everyday essentials. \</p>
+<p align="center">
+  <strong>OLIVÉ – LIVE BEAUTIFULLY.</strong>
+  <br>
+  An elegant shopping experience for everyday essentials.
+</p>
